@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-navy: #0b1e44;
+  --brand-navy-deep: #050f24;
+  --brand-lagoon: #1d7a8e;
+  --brand-lagoon-light: #4ea6a5;
+  --brand-sunset: #f5a742;
+  --brand-sand: #fbf8f2;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Subtle architectural paper grain for warm editorial sections */
+.editorial-grain {
+  background-image: radial-gradient(rgba(11, 30, 68, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Dark atmospheric radial lighting for 4D cinema sections */
+.cinema-radial {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(29, 122, 142, 0.24), transparent 45%),
+    radial-gradient(circle at 84% 18%, rgba(245, 167, 66, 0.16), transparent 42%),
+    linear-gradient(180deg, #050f24 0%, #0b1e44 58%, #07132d 100%);
+}
+
+/* Smooth GPU-accelerated 3D card container */
+.card-4d-scene {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+/* Hide horizontal scrollbars cleanly for carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle scroll indicator */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3ede2;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1d7a8e, #0b1e44);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-float-slow,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
